@@ -31,6 +31,8 @@ repositories {
 
 // Dependencies are managed with Gradle version catalog - read more: https://docs.gradle.org/current/userguide/platforms.html#sub:version-catalog
 dependencies {
+    implementation("org.postgresql:postgresql:42.7.3")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.17.0")
     testImplementation(libs.junit)
     testImplementation(libs.opentest4j)
 

@@ -17,11 +17,22 @@
 - [ ] Click the <kbd>Watch</kbd> button on the top of the [IntelliJ Platform Plugin Template][template] to be notified about releases containing new features and fixes.
 
 <!-- Plugin description -->
-This Fancy IntelliJ Platform Plugin is going to be your implementation of the brilliant ideas that you have.
+PL/pgSQL Check Integration provides real-time validation of PostgreSQL PL/pgSQL functions directly in your JetBrains IDE.
 
-This specific section is a source for the [plugin.xml](/src/main/resources/META-INF/plugin.xml) file which will be extracted by the [Gradle](/build.gradle.kts) during the build process.
+This plugin integrates with the `plpgsql_check` PostgreSQL extension to display errors and warnings as you work on your database functions. It uses PostgreSQL NOTIFY events to automatically validate functions when they change, providing immediate feedback without manual intervention.
 
-To keep everything working, do not remove `<!-- ... -->` sections. 
+**Features:**
+- Real-time validation triggered by PostgreSQL NOTIFY events
+- Inline error and warning highlighting with red/yellow squiggly lines
+- Detailed hover tooltips showing error descriptions and context
+- Integration with the Problems View
+- Works with existing Database Tools connections
+- Support for file-mapped functions with precise line number mapping
+
+**Requirements:**
+- IntelliJ IDEA Ultimate or DataGrip (requires Database Tools)
+- PostgreSQL with the `plpgsql_check` extension installed
+- Database schema configured to send `pgmg.object_loaded` NOTIFY events
 <!-- Plugin description end -->
 
 ## Installation

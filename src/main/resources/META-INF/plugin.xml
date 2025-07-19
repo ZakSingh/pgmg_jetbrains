@@ -1,15 +1,65 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.zaksingh.pgmgjetbrains</id>
-    <name>pgmg_jetbrains</name>
+    <name>PL/pgSQL Check Integration</name>
     <vendor>zaksingh</vendor>
+    <description><![CDATA[
+        Integrates plpgsql_check errors and warnings directly into the JetBrains IDE.
+        <br/><br/>
+        Features:
+        <ul>
+            <li>Real-time validation of PL/pgSQL functions via PostgreSQL NOTIFY events</li>
+            <li>Inline error and warning highlighting</li>
+            <li>Integration with Problems View</li>
+            <li>Hover tooltips with detailed error descriptions</li>
+        </ul>
+    ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.database</depends>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.zaksingh.pgmgjetbrains.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.zaksingh.pgmgjetbrains.startup.MyProjectActivity" />
+        <projectService serviceImplementation="com.github.zaksingh.pgmgjetbrains.services.PostgresNotifyService"/>
+        <projectService serviceImplementation="com.github.zaksingh.pgmgjetbrains.services.PlpgsqlCheckService"/>
+        <projectService serviceImplementation="com.github.zaksingh.pgmgjetbrains.services.FileMappingService"/>
+        <projectService serviceImplementation="com.github.zaksingh.pgmgjetbrains.services.StatusNotificationService"/>
+        <externalAnnotator language="SQL" implementationClass="com.github.zaksingh.pgmgjetbrains.annotator.PlpgsqlAnnotator"/>
+        <postStartupActivity implementation="com.github.zaksingh.pgmgjetbrains.startup.PlpgsqlCheckStartupActivity" />
+        <localInspection
+            language="SQL"
+            displayName="PL/pgSQL Check"
+            groupName="PostgreSQL"
+            enabledByDefault="true"
+            level="ERROR"
+            implementationClass="com.github.zaksingh.pgmgjetbrains.inspection.PlpgsqlCheckInspection"/>
+        <toolWindow id="PL/pgSQL Check" 
+                    factoryClass="com.github.zaksingh.pgmgjetbrains.toolWindow.PgmgToolWindowFactory" 
+                    anchor="bottom" 
+                    secondary="true"/>
+        <statusBarWidgetFactory id="PgmgStatus" 
+                               implementation="com.github.zaksingh.pgmgjetbrains.ui.PgmgStatusBarWidgetFactory"/>
+        <notificationGroup id="PL/pgSQL Check" displayType="BALLOON"/>
+        <notificationGroup id="PL/pgSQL Check Status" displayType="BALLOON"/>
     </extensions>
+    
+    <actions>
+        <group id="PlpgsqlCheckGroup" text="PL/pgSQL Check" popup="true">
+            <action id="PlpgsqlCheck.CheckCurrentFunction"
+                    class="com.github.zaksingh.pgmgjetbrains.actions.CheckCurrentFunctionAction"
+                    text="Check Current Function"
+                    description="Run plpgsql_check on the function at cursor position">
+                <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift F12"/>
+            </action>
+            <action id="PlpgsqlCheck.CheckAllFunctionsInFile"
+                    class="com.github.zaksingh.pgmgjetbrains.actions.CheckAllFunctionsInFileAction"
+                    text="Check All Functions in File"
+                    description="Run plpgsql_check on all functions in the current file">
+                <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt F12"/>
+            </action>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="AnalyzeMenu" anchor="last"/>
+        </group>
+    </actions>
 </idea-plugin>

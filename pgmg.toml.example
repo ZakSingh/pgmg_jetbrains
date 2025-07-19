@@ -1,0 +1,22 @@
+# pgmg.toml - Configuration for PL/pgSQL Check Integration Plugin
+# 
+# Copy this file to pgmg.toml in your project root and update the connection string
+# to match your PostgreSQL database configuration.
+#
+# IMPORTANT: This connection string must match your IntelliJ Database Tools connection
+# for the plugin to work correctly. The plugin will only listen for notifications
+# on the database that matches this configuration.
+
+# PostgreSQL connection string for LISTEN/NOTIFY functionality
+# This should point to the same database as your IntelliJ Database Tools connection
+connectionString = "postgresql://postgres:password@localhost:5432/postgres"
+
+# Alternative formats supported:
+# connectionString = "postgresql://username:password@hostname:port/database"
+# connectionString = "postgresql://username:password@hostname:port/database?sslmode=require"
+
+# Notes:
+# - The plugin uses this connection for LISTEN/NOTIFY events only
+# - All plpgsql_check queries still use your IntelliJ Database Tools connection
+# - Make sure the host, port, and database name match your IDE connection exactly
+# - Username can be different as long as it has access to the same database
